@@ -1,0 +1,20 @@
+name: Kahve Fali Kontrol
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  fal-oku:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fali oku (aslinda random)
+        run: |
+          python fal_okuyucu.py
+          echo "CI/CD ile bile fal baktirdik. Gelecek CI'da."
